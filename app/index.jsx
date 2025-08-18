@@ -13,10 +13,13 @@ import {
 } from "react-native-heroicons/outline";
 import TrendingMovies from "../components/trendingMovies";
 import { useState } from "react";
+import MovieList from "../components/movieList";
 const ios = Platform.OS == "ios";
 
 const Home = () => {
   const [trending, setTrending] = useState([1, 2, 3]);
+  const [upcoming, setUpcoming] = useState([1, 2, 3]);
+  const [topRated, setTopRated] = useState([1, 2, 3]);
 
   return (
     <View className="flex-1 bg-neutral-800">
@@ -40,6 +43,9 @@ const Home = () => {
       >
         {/* Trending Movies Carousel */}
         <TrendingMovies data={trending} />
+
+        {/* Upcoming movies row */}
+        <MovieList title="Upcoming" data={upcoming}/>
       </ScrollView>
     </View>
   );
