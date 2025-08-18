@@ -1,5 +1,6 @@
 {
   "expo": {
+    "scheme": "movie_discover",
     "name": "movie_discover",
     "slug": "movie_discover",
     "version": "1.0.0",
