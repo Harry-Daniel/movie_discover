@@ -2,20 +2,24 @@ import { Dimensions, Image } from "react-native";
 import { View, Text, TouchableWithoutFeedback } from "react-native";
 import movieImage from "../assets/img/family_meeting.jpg";
 import Carousel from "react-native-reanimated-carousel";
-import { useNavigation } from "expo-router";
+import { useRouter } from "expo-router";
 
-var { width, height } = Dimensions.get("window");
+const { width, height } = Dimensions.get("window");
 
 const TrendingMovies = ({ data }) => {
-  const navigation = useNavigation();
+  const router = useRouter();
   const handleClick = () => {
-    navigation.navigate("Movie", item);
+    router.push({
+      pathname: "/movie",
+      params: { item: item },
+    });
   };
 
   return (
     <View className="mb-8">
       <Text className="text-white text-xl mx-4 mb-5">Trending</Text>
       <Carousel
+        autoPlay
         loop
         width={width}
         height={250}

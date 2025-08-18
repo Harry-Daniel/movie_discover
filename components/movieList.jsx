@@ -1,13 +1,57 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { useRouter } from "expo-router";
+import {
+  Dimensions,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
+} from "react-native";
+import movieImage from "../assets/img/s7.jpg";
 
+const { width, height } = Dimensions.get("window");
 
-const MovieList = () => {
+const MovieList = ({ title, data }) => {
+  const router = useRouter();
+  const movieName = "Ant-Man and the Wasp: Quantumania";
+
   return (
-    <View>
-      <Text>MovieList</Text>
+    <View className="mb-8 space-y-4">
+      <View className="mx-4 flex-row justify-between items-center">
+        <Text className="text-white text-xl ">{title}</Text>
+        <TouchableOpacity>
+          <Text className="text-green-400 text-lg">See All</Text>
+        </TouchableOpacity>
+      </View>
+      {/* movie row */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: 15 }}
+      >
+        {data.map((item, index) => (
+          <TouchableWithoutFeedback
+            key={index}
+            onPress={() =>
+              router.push({ pathname: "/movie", params: { item: item } })
+            }
+          >
+            <View className="space-y-1 mr-4">
+              <Image
+                source={movieImage}
+                className="rounded-3xl"
+                style={{ width: width * 0.33, height: height * 0.22 }}
+              />
+
+              <Text className="text-neutral-300 ml-1">{movieName.length>14?movieName.slice(0,14)+"...":movieName}</Text>
+            </View>
+          </TouchableWithoutFeedback>
+        ))}
+      </ScrollView>
     </View>
-  )
-}
+  );
+};
 
-export default MovieList
-
+export default MovieList;
