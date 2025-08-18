@@ -46,6 +46,9 @@ const Home = () => {
 
         {/* Upcoming movies row */}
         <MovieList title="Upcoming" data={upcoming}/>
+
+        {/* Top rated movies row */}
+        <MovieList title="Top Rated" data={topRated}/>
       </ScrollView>
     </View>
   );
