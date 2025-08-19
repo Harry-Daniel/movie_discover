@@ -23,19 +23,20 @@ const { width, height } = Dimensions.get("window");
 const ios = Platform.OS == "ios";
 
 const MovieScreen = () => {
-  const { item } = useLocalSearchParams();
+  const { param } = useLocalSearchParams();
+  const item=JSON.parse(param)
   const [isfavourite, setFavourite] = useState(false);
   const [cast, setCast] = useState([1, 2, 3, 4, 5]);
   const [similarMovies, setSimilarMovies] = useState([1, 2, 3, 4, 5]);
   const [loading, setLoading] = useState(false);
-
+console.log(item);
   const router = useRouter();
 
   const movieName = "Ant-Man and the Wasp: Quantumania";
   const movieDescription =
     "'Ant-Man and The Wasp' features Scott Lang, the Ant-Man, and Hope van Dyne, the Wasp, as they team up with Hope's parents, Hank Pym and Janet van Dyne, on a mission into the Quantum Realm. They encounter strange new creatures and face challenges that push their limits. The story also explores Scott's life as both a superhero and a father, and delves into the mysteries surrounding Janet's time in the Quantum Realm. ";
   useEffect(() => {
-    // Call movie details api
+    // console.log(item.id);
   }, []);
   return (
     <ScrollView
@@ -116,11 +117,11 @@ const MovieScreen = () => {
       <Cast router={router} cast={cast} />
 
       {/* similar movies */}
-      <MovieList
+      {/* <MovieList
         title="Similar Movies"
         data={similarMovies}
         hideSeeAll={true}
-      />
+      /> */}
     </ScrollView>
   );
 };

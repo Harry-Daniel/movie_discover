@@ -12,19 +12,47 @@ import {
   MagnifyingGlassIcon,
 } from "react-native-heroicons/outline";
 import TrendingMovies from "../components/trendingMovies";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MovieList from "../components/movieList";
 import { useRouter } from "expo-router";
 import Loading from "../components/loading";
+import { fetchTopRatedMovies, fetchTrendingMovies, fetchUpcomingMovies, getTrendingMovies } from "../api/moviedb";
 const ios = Platform.OS == "ios";
 
 const Home = () => {
-  const [trending, setTrending] = useState([1, 2, 3]);
-  const [upcoming, setUpcoming] = useState([1, 2, 3]);
-  const [topRated, setTopRated] = useState([1, 2, 3]);
+  const [trending, setTrending] = useState([]);
+  const [upcoming, setUpcoming] = useState([]);
+  const [topRated, setTopRated] = useState([]);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
+  useEffect(() => {
+    getTrendingMovies();
+    getUpcomingMovies();
+    getTopRatedMovies();
+  }, []);
+
+  const getTrendingMovies = async () => {
+    const data = await fetchTrendingMovies();
+    // console.log(data);
+    if (data && data.results) setTrending(data.results);
+    setLoading(false);
+  };
+
+  const getTopRatedMovies = async () => {
+    const data = await fetchTopRatedMovies();
+    // console.log(data);
+    if (data && data.results) setTopRated(data.results);
+    setLoading(false);
+  };
+
+  const getUpcomingMovies = async () => {
+    const data = await fetchUpcomingMovies();
+    // console.log(data);
+    if (data && data.results) setUpcoming(data.results);
+    setLoading(false);
+  };
+// console.log(trending);
   return (
     <View className="flex-1 bg-neutral-800">
       {/*Serch bar and logo  */}
@@ -50,13 +78,13 @@ const Home = () => {
           contentContainerStyle={{ paddingBottom: 10 }}
         >
           {/* Trending Movies Carousel */}
-          <TrendingMovies data={trending} />
+          {trending.length > 0 && <TrendingMovies data={trending} />}
 
           {/* Upcoming movies row */}
-          <MovieList title="Upcoming" data={upcoming} />
+         {upcoming.length>0&& <MovieList title="Upcoming" data={upcoming} />}
 
           {/* Top rated movies row */}
-          <MovieList title="Top Rated" data={topRated} />
+          {topRated.length>0&&<MovieList title="Top Rated" data={topRated} />}
         </ScrollView>
       )}
     </View>
