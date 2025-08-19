@@ -8,7 +8,7 @@ const { width, height } = Dimensions.get("window");
 
 const TrendingMovies = ({ data }) => {
   const router = useRouter();
-  const handleClick = (item) => {
+  const handlePress = (item) => {
     router.push({
       pathname: "/movie",
       params: { item: item },
@@ -25,7 +25,7 @@ const TrendingMovies = ({ data }) => {
         height={250}
         data={data}
         renderItem={({ item }) => (
-          <MovieCard item={item} handleClick={handleClick} />
+          <MovieCard item={item} handlePress={handlePress} />
         )}
       />
     </View>
@@ -34,9 +34,9 @@ const TrendingMovies = ({ data }) => {
 
 export default TrendingMovies;
 
-const MovieCard = ({ item, handleClick }) => {
+const MovieCard = ({ item, handlePress }) => {
   return (
-    <TouchableWithoutFeedback onPress={()=>handleClick(item)}>
+    <TouchableWithoutFeedback onPress={()=>handlePress(item)}>
       <Image
         source={movieImage}
         style={{

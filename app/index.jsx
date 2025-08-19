@@ -29,7 +29,7 @@ const Home = () => {
         <View className=" flex-row justify-between items-center mx-4">
           <Bars3BottomLeftIcon size="30" strokeWidth={2} color="white" />{" "}
           <Text className="text-white text-3xl font-bold">
-            <Text className="text-green-400">M</Text>SH
+            <Text className="text-green-500">M</Text>SH
           </Text>
           <TouchableOpacity>
             <MagnifyingGlassIcon size="30" strokeWidth={2} color="white" />
