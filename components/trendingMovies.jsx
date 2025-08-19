@@ -41,7 +41,7 @@ const MovieCard = ({ item, handlePress }) => {
     <TouchableWithoutFeedback onPress={() => handlePress(item)}>
       <Image
         // source={movieImage}
-        source={{ uri: image500(item.poster_path) || fallbackMoviePoster }}
+        source={{ uri: image500(item?.poster_path) || fallbackMoviePoster }}
         style={{
           width: width * 0.95,
           height: height * 0.4,

@@ -18,26 +18,56 @@ import { LinearGradient } from "expo-linear-gradient";
 import Cast from "../../components/cast";
 import MovieList from "../../components/movieList";
 import Loading from "../../components/loading";
+import {
+  fallbackMoviePoster,
+  fetchMovieDetails,
+  fetchMoviesCredit,
+  fetchSimilarMovies,
+  image500,
+} from "../../api/moviedb";
 
 const { width, height } = Dimensions.get("window");
 const ios = Platform.OS == "ios";
 
 const MovieScreen = () => {
   const { param } = useLocalSearchParams();
-  const item=JSON.parse(param)
+  const item = JSON.parse(param);
   const [isfavourite, setFavourite] = useState(false);
-  const [cast, setCast] = useState([1, 2, 3, 4, 5]);
-  const [similarMovies, setSimilarMovies] = useState([1, 2, 3, 4, 5]);
+  const [cast, setCast] = useState([]);
+  const [similarMovies, setSimilarMovies] = useState([]);
   const [loading, setLoading] = useState(false);
-console.log(item);
+  const [movie, setMovie] = useState({});
+
   const router = useRouter();
 
-  const movieName = "Ant-Man and the Wasp: Quantumania";
-  const movieDescription =
-    "'Ant-Man and The Wasp' features Scott Lang, the Ant-Man, and Hope van Dyne, the Wasp, as they team up with Hope's parents, Hank Pym and Janet van Dyne, on a mission into the Quantum Realm. They encounter strange new creatures and face challenges that push their limits. The story also explores Scott's life as both a superhero and a father, and delves into the mysteries surrounding Janet's time in the Quantum Realm. ";
   useEffect(() => {
     // console.log(item.id);
+    setLoading(true);
+    getMovieDetails(item.id);
+    getMovieCredits(item.id);
+    getSimilarMovies(item.id);
   }, []);
+
+  const getMovieDetails = async (id) => {
+    const data = await fetchMovieDetails(id);
+    // console.log(data);
+    if (data) setMovie(data);
+
+    setLoading(false);
+  };
+
+  const getMovieCredits = async (id) => {
+    const data = await fetchMoviesCredit(id);
+    // console.log(data);
+    if (data && data.cast) setCast(data.cast);
+  };
+
+  const getSimilarMovies = async (id) => {
+    const data = await fetchSimilarMovies(id);
+    // console.log(data);
+    if (data && data.results)setSimilarMovies(data.results)
+  };
+
   return (
     <ScrollView
       contentContainerStyle={{ paddingBottom: 20 }}
@@ -66,7 +96,10 @@ console.log(item);
         ) : (
           <View className="relative">
             <Image
-              source={movieImage}
+              // source={movieImage}
+              source={{
+                uri: image500(movie?.poster_path) || fallbackMoviePoster,
+              }}
               style={{ width: width, height: height * 0.55 }}
             />
             <LinearGradient
@@ -87,41 +120,48 @@ console.log(item);
       <View style={{ marginTop: -(height * 0.09) }} className="space-y-3">
         {/* Title */}
         <Text className="text-white text-center text-3xl font-bold tracking-wider">
-          {movieName}
+          {movie?.title}
         </Text>
       </View>
       {/* Status, release date, runtime */}
-      <Text className="text-neutral-400 font-semibold text-base text-center">
-        Released · 2020 · 170 min
-      </Text>
+      {movie?.id ? (
+        <Text className="text-neutral-400 font-semibold text-base text-center">
+          {movie?.status} · {movie?.release_date?.split("-")[0]} ·{" "}
+          {movie?.runtime} min
+        </Text>
+      ) : null}
 
       {/* genres */}
-      <View className="flex-row justify-center mx-4 space-x-2">
-        <Text className="text-neutral-400 font-semibold text-base text-center">
-          Action ·{" "}
-        </Text>
-        <Text className="text-neutral-400 font-semibold text-base text-center">
-          Thriller ·{" "}
-        </Text>
-        <Text className="text-neutral-400 font-semibold text-base text-center">
-          Comedy
-        </Text>
-      </View>
+      {movie?.id ? (
+        <View className="flex-row justify-center mx-4 space-x-2">
+          {movie?.genres?.map((genre, index) => {
+            const showDot = index + 1 != movie.genres.length;
 
+            return (
+              <Text className="text-neutral-400 font-semibold text-base text-center">
+                {genre?.name}
+                {showDot ? "·" : null}
+              </Text>
+            );
+          })}
+        </View>
+      ) : null}
       {/* description */}
-      <Text className=" text-neutral-400 mx-4 tracking-wide">
-        {movieDescription}
-      </Text>
+      {movie?.id ? (
+        <Text className=" text-neutral-400 mx-4 tracking-wide">
+          {movie?.overview}
+        </Text>
+      ) : null}
 
       {/* cast */}
       <Cast router={router} cast={cast} />
 
       {/* similar movies */}
-      {/* <MovieList
+      <MovieList
         title="Similar Movies"
         data={similarMovies}
         hideSeeAll={true}
-      /> */}
+      />
     </ScrollView>
   );
 };

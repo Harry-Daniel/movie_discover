@@ -46,7 +46,7 @@ const MovieList = ({ title, data, hideSeeAll }) => {
               <Image
                 // source={movieImage}
                 source={{
-                  uri: image185(item.poster_path) || fallbackMoviePoster,
+                  uri: image185(item?.poster_path) || fallbackMoviePoster,
                 }}
                 className="rounded-3xl"
                 style={{ width: width * 0.33, height: height * 0.22 }}

@@ -1,12 +1,11 @@
 import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
 import castImage from "../assets/img/family_meeting.jpg";
+import { fallbackPersonImage, image185 } from "../api/moviedb";
 
 const Cast = ({ cast, router }) => {
-  const personName = "Keanu Reeves";
-  const characterName = "John Wick";
 
   const handlePress = (person) => {
-    router.push({ pathname: "/person", params: person });
+    router.push({ pathname: "/person", params: JSON.stringify(person) });
   };
   return (
     <View className="my-6">
@@ -23,18 +22,21 @@ const Cast = ({ cast, router }) => {
             className="mr-4 items-center"
           >
             <View className="overflow-hidden rounded-full h-20 w-20 items-center border border-neutral-500">
-              <Image source={castImage} className="rounded-2xl h-24 w-20" />
+              <Image 
+              // source={castImage} 
+              source={{uri:image185(person?.profile_path)||fallbackPersonImage}}
+              className="rounded-2xl h-24 w-20" />
             </View>
 
             <Text className="text-white text-xs mt-1">
-              {characterName.length > 10
-                ? characterName.slice(0, 10) + "..."
-                : characterName}
+              {person?.character.length > 10
+                ? person?.character.slice(0, 10) + "..."
+                : person?.character}
             </Text>
             <Text className="text-neutral-400 text-xs mt-1">
-              {characterName.length > 10
-                ? personName.slice(0, 10) + "..."
-                : personName}
+              {person?.original_name.length > 10
+                ? person?.original_name.slice(0, 10) + "..."
+                : person?.original_name}
             </Text>
           </TouchableOpacity>
         ))}
