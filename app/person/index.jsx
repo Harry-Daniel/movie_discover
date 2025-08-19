@@ -7,6 +7,7 @@ import { ChevronLeftIcon } from "react-native-heroicons/outline";
 import { HeartIcon } from "react-native-heroicons/solid";
 import personImage from "../../assets/img/s7.jpg";
 import MovieList from "../../components/movieList";
+import Loading from "../../components/loading";
 
 const { width, height } = Dimensions.get("window");
 const ios = Platform.OS == "ios";
@@ -15,6 +16,7 @@ const PersonScreen = () => {
   const router = useRouter();
   const [isfavourite, setFavourite] = useState(false);
   const [personMovies, setPersonMovies] = useState([1, 2, 3, 4]);
+  const [loading, setLoading] = useState(false);
 
   const personName = "Keanu Reeves";
   const personPlaceOfBirth = "London, United Kingdom";
@@ -47,81 +49,89 @@ const PersonScreen = () => {
       </SafeAreaView>
 
       {/* person details */}
-      <View>
-        <View
-          className="flex-row justify-center "
-          style={{
-            shadowColor: "white",
-            shadowRadius: 40,
-            shadowOffset: { width: 0, height: 5 },
-            shadowOpacity: 1,
-          }}
-        >
+      {loading ? (
+        <Loading />
+      ) : (
+        <View>
           <View
-            className="items-center rounded-full justify-center h-72 w-72 border-2 border-neutral-500"
-            style={
-              !ios
-                ? {
-                    shadowColor: "white",
-                    shadowRadius: 40,
-                    shadowOffset: { width: 0, height: 5 },
-                    shadowOpacity: 1,
-                    backgroundColor: "white",
-                    elevation: 37,
-                  }
-                : null
-            }
+            className="flex-row justify-center "
+            style={{
+              shadowColor: "white",
+              shadowRadius: 40,
+              shadowOffset: { width: 0, height: 5 },
+              shadowOpacity: 1,
+            }}
           >
-            <View className="items-center rounded-full overflow-hidden h-72 w-72 border-2 border-neutral-500">
-              <Image
-                source={personImage}
-                style={{ height: height * 0.43, width: width * 0.74 }}
-              />
+            <View
+              className="items-center rounded-full justify-center h-72 w-72 border-2 border-neutral-500"
+              style={
+                !ios
+                  ? {
+                      shadowColor: "white",
+                      shadowRadius: 40,
+                      shadowOffset: { width: 0, height: 5 },
+                      shadowOpacity: 1,
+                      backgroundColor: "white",
+                      elevation: 37,
+                    }
+                  : null
+              }
+            >
+              <View className="items-center rounded-full overflow-hidden h-72 w-72 border-2 border-neutral-500">
+                <Image
+                  source={personImage}
+                  style={{ height: height * 0.43, width: width * 0.74 }}
+                />
+              </View>
             </View>
           </View>
-        </View>
-        <View className="mt-6">
-          <Text className="text-3xl text-white font-bold text-center">
-            {personName}
-          </Text>
-          <Text className="text-base text-neutral-500 text-center">
-            {personPlaceOfBirth}
-          </Text>
-        </View>
-        <View className="mx-3 mt-6 flex-row justify-between items-center bg-neutral-700 rounded-full p-4">
-          <View className="border-r-2 border-r-neutral-400 px-2  items-center">
-            <Text className="text-white font-semibold">Gender</Text>
-            <Text className="text-sm text-neutral-300 ">{personGender}</Text>
-          </View>
-
-          <View className="border-r-2 border-r-neutral-400 px-2  items-center">
-            <Text className="text-white font-semibold">Birthday</Text>
-            <Text className="text-sm text-neutral-300 ">{personBirthdate}</Text>
-          </View>
-
-          <View className="border-r-2 border-r-neutral-400 px-2  items-center">
-            <Text className="text-white font-semibold">Known for</Text>
-            <Text className="text-sm text-neutral-300 ">{personKnownFor}</Text>
-          </View>
-
-          <View className=" px-2  items-center">
-            <Text className="text-white font-semibold">Popularity</Text>
-            <Text className="text-sm text-neutral-300 ">
-              {personPopularity}
+          <View className="mt-6">
+            <Text className="text-3xl text-white font-bold text-center">
+              {personName}
+            </Text>
+            <Text className="text-base text-neutral-500 text-center">
+              {personPlaceOfBirth}
             </Text>
           </View>
-        </View>
-        {/* Biography */}
-        <View className="my-6 mx-4 space-y-2">
-          <Text className="text-white text-lg">Biography</Text>
-          <Text className="text-neutral-400 tracking-wide">
-            {personBiography}
-          </Text>
-        </View>
+          <View className="mx-3 mt-6 flex-row justify-between items-center bg-neutral-700 rounded-full p-4">
+            <View className="border-r-2 border-r-neutral-400 px-2  items-center">
+              <Text className="text-white font-semibold">Gender</Text>
+              <Text className="text-sm text-neutral-300 ">{personGender}</Text>
+            </View>
 
-        {/* movies */}
-        <MovieList title="Movies" data={personMovies} hideSeeAll={true} />
-      </View>
+            <View className="border-r-2 border-r-neutral-400 px-2  items-center">
+              <Text className="text-white font-semibold">Birthday</Text>
+              <Text className="text-sm text-neutral-300 ">
+                {personBirthdate}
+              </Text>
+            </View>
+
+            <View className="border-r-2 border-r-neutral-400 px-2  items-center">
+              <Text className="text-white font-semibold">Known for</Text>
+              <Text className="text-sm text-neutral-300 ">
+                {personKnownFor}
+              </Text>
+            </View>
+
+            <View className=" px-2  items-center">
+              <Text className="text-white font-semibold">Popularity</Text>
+              <Text className="text-sm text-neutral-300 ">
+                {personPopularity}
+              </Text>
+            </View>
+          </View>
+          {/* Biography */}
+          <View className="my-6 mx-4 space-y-2">
+            <Text className="text-white text-lg">Biography</Text>
+            <Text className="text-neutral-400 tracking-wide">
+              {personBiography}
+            </Text>
+          </View>
+
+          {/* movies */}
+          <MovieList title="Movies" data={personMovies} hideSeeAll={true} />
+        </View>
+      )}
     </ScrollView>
   );
 };

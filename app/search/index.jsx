@@ -12,12 +12,14 @@ import { View, Text, Dimensions, SafeAreaView, TextInput } from "react-native";
 import { XMarkIcon } from "react-native-heroicons/outline";
 import movieImage from "../../assets/img/s7.jpg";
 import movieTime from "../../assets/img/movieTime.jpg";
+import Loading from "../../components/loading";
 const { width, height } = Dimensions.get("window");
 const ios = Platform.OS == "ios";
 
 const SearchScreen = () => {
   const router = useRouter();
-  const [results, setResults] = useState([1, 2, 3, 4, 5]);
+  const [loading, setLoading] = useState(false);
+  const [results, setResults] = useState([1,2,3,4,5]);
   const movieName = "Ant-Man and the Wasp: Quantumania";
 
   return (
@@ -41,7 +43,9 @@ const SearchScreen = () => {
       </View>
 
       {/* results */}
-      {results.length > 0 ? (
+      {loading ? (
+        <Loading />
+      ) : results.length > 0 ? (
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 15 }}

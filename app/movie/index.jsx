@@ -17,6 +17,7 @@ import movieImage from "../../assets/img/s7.jpg";
 import { LinearGradient } from "expo-linear-gradient";
 import Cast from "../../components/cast";
 import MovieList from "../../components/movieList";
+import Loading from "../../components/loading";
 
 const { width, height } = Dimensions.get("window");
 const ios = Platform.OS == "ios";
@@ -26,6 +27,7 @@ const MovieScreen = () => {
   const [isfavourite, setFavourite] = useState(false);
   const [cast, setCast] = useState([1, 2, 3, 4, 5]);
   const [similarMovies, setSimilarMovies] = useState([1, 2, 3, 4, 5]);
+  const [loading, setLoading] = useState(false);
 
   const router = useRouter();
 
@@ -57,23 +59,29 @@ const MovieScreen = () => {
             <HeartIcon size="35" color={isfavourite ? "#4ade80" : "white"} />
           </TouchableOpacity>
         </SafeAreaView>
-        <View className="relative">
-          <Image
-            source={movieImage}
-            style={{ width: width, height: height * 0.55 }}
-          />
-          <LinearGradient
-            colors={["transparent", "rgba(23,23,23,0.8)", "rgba(23,23,23,1)"]}
-            style={{
-              width: width,
-              height: height * 0.4,
-            }}
-            start={{ x: 0.5, y: 0 }}
-            end={{ x: 0.5, y: 1 }}
-            className="absolute bottom-0"
-          />
-        </View>
+
+        {loading ? (
+          <Loading />
+        ) : (
+          <View className="relative">
+            <Image
+              source={movieImage}
+              style={{ width: width, height: height * 0.55 }}
+            />
+            <LinearGradient
+              colors={["transparent", "rgba(23,23,23,0.8)", "rgba(23,23,23,1)"]}
+              style={{
+                width: width,
+                height: height * 0.4,
+              }}
+              start={{ x: 0.5, y: 0 }}
+              end={{ x: 0.5, y: 1 }}
+              className="absolute bottom-0"
+            />
+          </View>
+        )}
       </View>
+
       {/* Movie Details View */}
       <View style={{ marginTop: -(height * 0.09) }} className="space-y-3">
         {/* Title */}
