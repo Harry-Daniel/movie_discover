@@ -14,12 +14,14 @@ import {
 import TrendingMovies from "../components/trendingMovies";
 import { useState } from "react";
 import MovieList from "../components/movieList";
+import { useRouter } from "expo-router";
 const ios = Platform.OS == "ios";
 
 const Home = () => {
   const [trending, setTrending] = useState([1, 2, 3]);
   const [upcoming, setUpcoming] = useState([1, 2, 3]);
   const [topRated, setTopRated] = useState([1, 2, 3]);
+  const router= useRouter()
 
   return (
     <View className="flex-1 bg-neutral-800">
@@ -31,7 +33,7 @@ const Home = () => {
           <Text className="text-white text-3xl font-bold">
             <Text className="text-green-500">M</Text>SH
           </Text>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={()=>router.push({pathname:"/search"})}>
             <MagnifyingGlassIcon size="30" strokeWidth={2} color="white" />
           </TouchableOpacity>
         </View>
