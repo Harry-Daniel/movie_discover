@@ -138,7 +138,7 @@ const MovieScreen = () => {
             const showDot = index + 1 != movie.genres.length;
 
             return (
-              <Text className="text-neutral-400 font-semibold text-base text-center">
+              <Text key={index} className="text-neutral-400 font-semibold text-base text-center">
                 {genre?.name}
                 {showDot ? "·" : null}
               </Text>
