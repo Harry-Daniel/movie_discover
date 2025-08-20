@@ -43,6 +43,9 @@
   "expo-status-bar": "~2.2.3",
   
     
+  "lodash": "^4.17.21",
+  
+    
   "nativewind": "^4.1.23",
   
     

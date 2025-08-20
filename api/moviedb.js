@@ -1,10 +1,12 @@
 import { API_KEY } from "@env";
 
-// endpoints
+// static endpoints
 const apiBaseUrl = "https://api.themoviedb.org/3";
 const trendingMoviesEndpoint = `${apiBaseUrl}/trending/movie/day?api_key=${API_KEY}`;
 const upcomingMoviesEndpoint = `${apiBaseUrl}/movie/upcoming?api_key=${API_KEY}`;
 const topRatedMoviesEndpoint = `${apiBaseUrl}/movie/top_rated?api_key=${API_KEY}`;
+
+const searchMoviesEndpoint = (searchTerm)=>`${apiBaseUrl}/search/movie?api_key=${API_KEY}&include_adult=false&language=en-US&page=1&query=${encodeURIComponent(searchTerm)}`;
 
 // dynamic endpoints
 const movieDetailsEndpoint = (id) =>
@@ -35,9 +37,11 @@ export const fallbackMoviePoster =
 export const fallbackPersonImage =
   "https://i.pinimg.com/1200x/6e/59/95/6e599501252c23bcf02658617b29c894.jpg";
 
-const apiCall = async (endpoint) => {
+const apiCall = async (endpoint, params) => {
   try {
-    const res = await fetch(endpoint, { method: "GET" });
+    const res = await fetch(endpoint, {
+      method: "GET",
+    });
     const data = await res.json();
     return data; // ✅ return result
   } catch (err) {
@@ -76,4 +80,8 @@ export const fetchPersonDetails = (id) => {
 
 export const fetchPersonMovies = (id) => {
   return apiCall(personMoviesEndpoint(id));
+};
+
+export const searchMovies = (searchTerm) => {
+  return apiCall(searchMoviesEndpoint(searchTerm));
 };
