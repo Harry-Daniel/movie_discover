@@ -65,7 +65,7 @@ const MovieScreen = () => {
   const getSimilarMovies = async (id) => {
     const data = await fetchSimilarMovies(id);
     // console.log(data);
-    if (data && data.results)setSimilarMovies(data.results)
+    if (data && data.results) setSimilarMovies(data.results);
   };
 
   return (
@@ -154,14 +154,16 @@ const MovieScreen = () => {
       ) : null}
 
       {/* cast */}
-      <Cast router={router} cast={cast} />
+      {cast.length > 0 && <Cast router={router} cast={cast} />}
 
       {/* similar movies */}
-      <MovieList
-        title="Similar Movies"
-        data={similarMovies}
-        hideSeeAll={true}
-      />
+      {similarMovies.length > 0 && (
+        <MovieList
+          title="Similar Movies"
+          data={similarMovies}
+          hideSeeAll={true}
+        />
+      )}
     </ScrollView>
   );
 };
