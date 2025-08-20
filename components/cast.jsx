@@ -5,7 +5,7 @@ import { fallbackPersonImage, image185 } from "../api/moviedb";
 const Cast = ({ cast, router }) => {
 
   const handlePress = (person) => {
-    router.push({ pathname: "/person", params: JSON.stringify(person) });
+    router.push({ pathname: "/person", params: {params:JSON.stringify(person)} });
   };
   return (
     <View className="my-6">

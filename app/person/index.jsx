@@ -1,6 +1,6 @@
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Image, Platform, TouchableOpacity } from "react-native";
 import { View, Text, Dimensions, ScrollView, SafeAreaView } from "react-native";
 import { ChevronLeftIcon } from "react-native-heroicons/outline";
@@ -8,24 +8,48 @@ import { HeartIcon } from "react-native-heroicons/solid";
 import personImage from "../../assets/img/s7.jpg";
 import MovieList from "../../components/movieList";
 import Loading from "../../components/loading";
+import {
+  fallbackPersonImage,
+  fetchPersonDetails,
+  fetchPersonMovies,
+  fetchSimilarMovies,
+  image342,
+} from "../../api/moviedb";
 
 const { width, height } = Dimensions.get("window");
 const ios = Platform.OS == "ios";
 
 const PersonScreen = () => {
+  const { params } = useLocalSearchParams();
+  const personInfo = JSON.parse(params);
   const router = useRouter();
   const [isfavourite, setFavourite] = useState(false);
-  const [personMovies, setPersonMovies] = useState([1, 2, 3, 4]);
+  const [personMovies, setPersonMovies] = useState([]);
+  const [person, setPerson] = useState({});
   const [loading, setLoading] = useState(false);
 
-  const personName = "Keanu Reeves";
-  const personPlaceOfBirth = "London, United Kingdom";
-  const personGender = "Male";
-  const personBirthdate = "1964-09-02";
-  const personKnownFor = "Acting";
-  const personPopularity = 64.23;
-  const personBiography =
-    "Keanu Reeves, born September 2, 1964, is a Canadian actor known for diverse roles in action films like Speed and The Matrix and dramatic roles in movies like My Own Private Idaho. He was born in Beirut, Lebanon, to a showgirl mother and a geologist father. His name, 'Keanu,' means 'cool breeze over the mountains' in Hawaiian. He's also known for his involvement in the band Dogstar and for his philanthropic efforts. ";
+  useEffect(() => {
+    setLoading(true);
+    // console.log(personInfo);
+    getPersonDetails(personInfo.id);
+    getPersonMovies(personInfo.id)
+  }, []);
+
+  const getPersonDetails = async (id) => {
+    const data = await fetchPersonDetails(id);
+    // console.log(data);
+    if (data) setPerson(data);
+    setLoading(false);
+  };
+
+  const getPersonMovies = async (id) => {
+    const data = await fetchPersonMovies(id);
+    // console.log(data);
+    if (data && data.cast) setPersonMovies(data.cast);
+    setLoading(false);
+  };
+
+
 
   return (
     <ScrollView
@@ -79,7 +103,10 @@ const PersonScreen = () => {
             >
               <View className="items-center rounded-full overflow-hidden h-72 w-72 border-2 border-neutral-500">
                 <Image
-                  source={personImage}
+                  // source={personImage}
+                  source={{
+                    uri: image342(person?.profile_path) || fallbackPersonImage,
+                  }}
                   style={{ height: height * 0.43, width: width * 0.74 }}
                 />
               </View>
@@ -87,36 +114,38 @@ const PersonScreen = () => {
           </View>
           <View className="mt-6">
             <Text className="text-3xl text-white font-bold text-center">
-              {personName}
+              {person?.name}
             </Text>
             <Text className="text-base text-neutral-500 text-center">
-              {personPlaceOfBirth}
+              {person.place_of_birth}
             </Text>
           </View>
           <View className="mx-3 mt-6 flex-row justify-between items-center bg-neutral-700 rounded-full p-4">
             <View className="border-r-2 border-r-neutral-400 px-2  items-center">
               <Text className="text-white font-semibold">Gender</Text>
-              <Text className="text-sm text-neutral-300 ">{personGender}</Text>
+              <Text className="text-sm text-neutral-300 ">
+                {person?.gender == 1 ? "Female" : "Male"}
+              </Text>
             </View>
 
             <View className="border-r-2 border-r-neutral-400 px-2  items-center">
               <Text className="text-white font-semibold">Birthday</Text>
               <Text className="text-sm text-neutral-300 ">
-                {personBirthdate}
+                {person?.birthday}
               </Text>
             </View>
 
             <View className="border-r-2 border-r-neutral-400 px-2  items-center">
               <Text className="text-white font-semibold">Known for</Text>
               <Text className="text-sm text-neutral-300 ">
-                {personKnownFor}
+                {person?.known_for_department}
               </Text>
             </View>
 
             <View className=" px-2  items-center">
               <Text className="text-white font-semibold">Popularity</Text>
               <Text className="text-sm text-neutral-300 ">
-                {personPopularity}
+                {person?.popularity?.toFixed(2)} %
               </Text>
             </View>
           </View>
@@ -124,7 +153,7 @@ const PersonScreen = () => {
           <View className="my-6 mx-4 space-y-2">
             <Text className="text-white text-lg">Biography</Text>
             <Text className="text-neutral-400 tracking-wide">
-              {personBiography}
+              {person?.biography || "N/A"}
             </Text>
           </View>
 
